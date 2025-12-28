@@ -1,0 +1,30 @@
+# Training Configuration
+experiment:
+  name: "baseline_temporal_model"
+  seed: 42
+  save_dir: "checkpoints"
+  log_interval: 10
+
+data:
+  csv_dir: "annotations"
+  image_root: "images"
+  past_frames: 5
+  img_size: 256
+  scale_factor: 3.0
+  rotation_augmentation: false # Option for future
+
+model:
+  name: "temporal_keypoint_net"
+  backbone: "resnet18"
+  pretrained: true
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.0001
+  num_workers: 4
+  device: "cuda"
+
+evaluation:
+  visualize: true
+  vis_freq: 10
